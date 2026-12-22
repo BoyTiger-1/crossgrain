@@ -1,0 +1,562 @@
+{
+ "made": "2026-12-22",
+ "beam": [
+  {
+   "cells": 2,
+   "deflection": 0.9608,
+   "stress": 0.9998,
+   "iterations": 2
+  },
+  {
+   "cells": 3,
+   "deflection": 0.9691,
+   "stress": 1,
+   "iterations": 15
+  },
+  {
+   "cells": 4,
+   "deflection": 0.9731,
+   "stress": 1,
+   "iterations": 14
+  },
+  {
+   "cells": 6,
+   "deflection": 0.9768,
+   "stress": 1,
+   "iterations": 16
+  },
+  {
+   "cells": 8,
+   "deflection": 0.9785,
+   "stress": 1,
+   "iterations": 14
+  },
+  {
+   "cells": 12,
+   "deflection": 0.9799,
+   "stress": 1,
+   "iterations": 16
+  }
+ ],
+ "hole": [
+  {
+   "across": 4,
+   "peak": 2.069,
+   "theory": 3.101,
+   "atSample": 1.999
+  },
+  {
+   "across": 6,
+   "peak": 2.316,
+   "theory": 3.101,
+   "atSample": 2.25
+  },
+  {
+   "across": 8,
+   "peak": 2.445,
+   "theory": 3.101,
+   "atSample": 2.41
+  },
+  {
+   "across": 12,
+   "peak": 2.653,
+   "theory": 3.101,
+   "atSample": 2.599
+  }
+ ],
+ "angle": {
+  "source": "Vanaei et al. 2023",
+  "across": 20,
+  "along": 65,
+  "measured": [
+   [
+    0,
+    20
+   ],
+   [
+    30,
+    25
+   ],
+   [
+    45,
+    30
+   ],
+   [
+    60,
+    50
+   ],
+   [
+    90,
+    65
+   ]
+  ],
+  "rows": [
+   {
+    "deg": 0,
+    "measured": 20,
+    "predicted": 20
+   },
+   {
+    "deg": 30,
+    "measured": 25,
+    "predicted": 21.13
+   },
+   {
+    "deg": 45,
+    "measured": 30,
+    "predicted": 24
+   },
+   {
+    "deg": 60,
+    "measured": 50,
+    "predicted": 31.79
+   },
+   {
+    "deg": 90,
+    "measured": 65,
+    "predicted": 65
+   }
+  ],
+  "curve": [
+   [
+    0,
+    20
+   ],
+   [
+    2,
+    20
+   ],
+   [
+    4,
+    20.01
+   ],
+   [
+    6,
+    20.03
+   ],
+   [
+    8,
+    20.05
+   ],
+   [
+    10,
+    20.07
+   ],
+   [
+    12,
+    20.11
+   ],
+   [
+    14,
+    20.16
+   ],
+   [
+    16,
+    20.22
+   ],
+   [
+    18,
+    20.29
+   ],
+   [
+    20,
+    20.38
+   ],
+   [
+    22,
+    20.48
+   ],
+   [
+    24,
+    20.61
+   ],
+   [
+    26,
+    20.75
+   ],
+   [
+    28,
+    20.93
+   ],
+   [
+    30,
+    21.13
+   ],
+   [
+    32,
+    21.37
+   ],
+   [
+    34,
+    21.64
+   ],
+   [
+    36,
+    21.95
+   ],
+   [
+    38,
+    22.3
+   ],
+   [
+    40,
+    22.71
+   ],
+   [
+    42,
+    23.18
+   ],
+   [
+    44,
+    23.71
+   ],
+   [
+    46,
+    24.31
+   ],
+   [
+    48,
+    25
+   ],
+   [
+    50,
+    25.78
+   ],
+   [
+    52,
+    26.68
+   ],
+   [
+    54,
+    27.7
+   ],
+   [
+    56,
+    28.87
+   ],
+   [
+    58,
+    30.22
+   ],
+   [
+    60,
+    31.79
+   ],
+   [
+    62,
+    33.61
+   ],
+   [
+    64,
+    35.75
+   ],
+   [
+    66,
+    38.29
+   ],
+   [
+    68,
+    41.33
+   ],
+   [
+    70,
+    45.02
+   ],
+   [
+    72,
+    49.59
+   ],
+   [
+    74,
+    55.35
+   ],
+   [
+    76,
+    62.81
+   ],
+   [
+    78,
+    65
+   ],
+   [
+    80,
+    65
+   ],
+   [
+    82,
+    65
+   ],
+   [
+    84,
+    65
+   ],
+   [
+    86,
+    65
+   ],
+   [
+    88,
+    65
+   ],
+   [
+    90,
+    65
+   ]
+  ]
+ },
+ "peg": {
+  "bond": 50.5,
+  "rows": [
+   {
+    "fillet": 0,
+    "wall": 1.2,
+    "skin": 0.6,
+    "infill": 0.2,
+    "measured": 187,
+    "sd": 13,
+    "predicted": 243,
+    "height": 9,
+    "grams": 20.26,
+    "weighed": 17.6
+   },
+   {
+    "fillet": 0,
+    "wall": 1.2,
+    "skin": 0.6,
+    "infill": 0.6,
+    "measured": 365,
+    "sd": 24,
+    "predicted": 632,
+    "height": 11.4,
+    "grams": 37.08,
+    "weighed": 33.4
+   },
+   {
+    "fillet": 0,
+    "wall": 1.2,
+    "skin": 1.2,
+    "infill": 0.2,
+    "measured": 275,
+    "sd": 18,
+    "predicted": 258,
+    "height": 7.8,
+    "grams": 23.26,
+    "weighed": 21
+   },
+   {
+    "fillet": 0,
+    "wall": 1.2,
+    "skin": 1.2,
+    "infill": 0.6,
+    "measured": 462,
+    "sd": 24,
+    "predicted": 627,
+    "height": 11.4,
+    "grams": 38.59,
+    "weighed": 34.9
+   },
+   {
+    "fillet": 0,
+    "wall": 2.4,
+    "skin": 0.6,
+    "infill": 0.2,
+    "measured": 201,
+    "sd": 28,
+    "predicted": 245,
+    "height": 9,
+    "grams": 25.06,
+    "weighed": 22.1
+   },
+   {
+    "fillet": 0,
+    "wall": 2.4,
+    "skin": 0.6,
+    "infill": 0.6,
+    "measured": 357,
+    "sd": 23,
+    "predicted": 701,
+    "height": 11.4,
+    "grams": 39.48,
+    "weighed": 35.6
+   },
+   {
+    "fillet": 0,
+    "wall": 2.4,
+    "skin": 1.2,
+    "infill": 0.2,
+    "measured": 290,
+    "sd": 28,
+    "predicted": 260,
+    "height": 7.8,
+    "grams": 27.78,
+    "weighed": 24.8
+   },
+   {
+    "fillet": 0,
+    "wall": 2.4,
+    "skin": 1.2,
+    "infill": 0.6,
+    "measured": 483,
+    "sd": 27,
+    "predicted": 696,
+    "height": 11.4,
+    "grams": 40.84,
+    "weighed": 36.9
+   },
+   {
+    "fillet": 6,
+    "wall": 1.2,
+    "skin": 0.6,
+    "infill": 0.2,
+    "measured": 508,
+    "sd": 30,
+    "predicted": 304,
+    "height": 10.2,
+    "grams": 20.15,
+    "weighed": 20
+   },
+   {
+    "fillet": 6,
+    "wall": 1.2,
+    "skin": 0.6,
+    "infill": 0.6,
+    "measured": 648,
+    "sd": 12,
+    "predicted": 706,
+    "height": 13.8,
+    "grams": 37.37,
+    "weighed": 34.1
+   },
+   {
+    "fillet": 6,
+    "wall": 1.2,
+    "skin": 1.2,
+    "infill": 0.2,
+    "measured": 506,
+    "sd": 36,
+    "predicted": 350,
+    "height": 10.2,
+    "grams": 23.08,
+    "weighed": 21.3
+   },
+   {
+    "fillet": 6,
+    "wall": 1.2,
+    "skin": 1.2,
+    "infill": 0.6,
+    "measured": 650,
+    "sd": 28,
+    "predicted": 703,
+    "height": 13.8,
+    "grams": 38.83,
+    "weighed": 35.4
+   },
+   {
+    "fillet": 6,
+    "wall": 2.4,
+    "skin": 0.6,
+    "infill": 0.2,
+    "measured": 620,
+    "sd": 36,
+    "predicted": 321,
+    "height": 9,
+    "grams": 24.99,
+    "weighed": 23.6
+   },
+   {
+    "fillet": 6,
+    "wall": 2.4,
+    "skin": 0.6,
+    "infill": 0.6,
+    "measured": 896,
+    "sd": 38,
+    "predicted": 822,
+    "height": 13.8,
+    "grams": 39.79,
+    "weighed": 35.9
+   },
+   {
+    "fillet": 6,
+    "wall": 2.4,
+    "skin": 1.2,
+    "infill": 0.2,
+    "measured": 644,
+    "sd": 45,
+    "predicted": 352,
+    "height": 9,
+    "grams": 27.57,
+    "weighed": 24.9
+   },
+   {
+    "fillet": 6,
+    "wall": 2.4,
+    "skin": 1.2,
+    "infill": 0.6,
+    "measured": 906,
+    "sd": 52,
+    "predicted": 820,
+    "height": 13.8,
+    "grams": 41.08,
+    "weighed": 37.2
+   }
+  ],
+  "stats": {
+   "bias": 1.001,
+   "typicalFactor": 1.369,
+   "worst": 1.964,
+   "within1_5": 11,
+   "within2": 16,
+   "rank": 0.7765,
+   "over": 8,
+   "worstOver": 1.964
+  }
+ },
+ "grid": [
+  {
+   "cells": 4815,
+   "h": 1.406,
+   "back": 27.03,
+   "side": 50.63
+  },
+  {
+   "cells": 9431,
+   "h": 1.116,
+   "back": 25.4,
+   "side": 49.04
+  },
+  {
+   "cells": 18264,
+   "h": 0.9051,
+   "back": 24.53,
+   "side": 47.46
+  },
+  {
+   "cells": 32138,
+   "h": 0.7184,
+   "back": 23.4,
+   "side": 45.23
+  },
+  {
+   "cells": 65155,
+   "h": 0.5702,
+   "back": 23.3,
+   "side": 41.75
+  }
+ ],
+ "ratio": {
+  "measured": {
+   "PLA": [
+    73,
+    40
+   ],
+   "PETG": [
+    55,
+    25
+   ],
+   "ASA": [
+    57,
+    17
+   ]
+  }
+ }
+}
