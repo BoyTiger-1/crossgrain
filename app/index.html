@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crossgrain: see where a 3D print snaps before you print it</title>
+<meta name="description" content="Pull on a 3D-printed part in your browser, see where it breaks, find the strongest way up and put plastic only where it is needed.">
+<meta name="theme-color" content="#8a1f72">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+</head>
+<body>
+<a class="skip" href="#view">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="top"></header>
+<main id="view" tabindex="-1"><h1 class="boot">See where it snaps before you print it.</h1><noscript><p>Crossgrain runs its physics in your browser, so it needs JavaScript.</p></noscript></main>
+<div id="live" class="sr" aria-live="polite"></div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

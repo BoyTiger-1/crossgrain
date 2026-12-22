@@ -1,0 +1,110 @@
+[
+ {
+  "id": "hook",
+  "name": "Coat hook",
+  "poses": [
+   {
+    "name": "On its back",
+    "kg": 10.7,
+    "grams": 7.2,
+    "mode": "layer"
+   },
+   {
+    "name": "Standing up",
+    "kg": 11,
+    "grams": 7.1,
+    "mode": "layer"
+   },
+   {
+    "name": "On its side",
+    "kg": 18,
+    "grams": 7.3,
+    "mode": "layer"
+   }
+  ]
+ },
+ {
+  "id": "bracket",
+  "name": "Shelf bracket",
+  "poses": [
+   {
+    "name": "Shelf face down",
+    "kg": 10.9,
+    "grams": 11.2,
+    "mode": "layer"
+   },
+   {
+    "name": "Wall face down",
+    "kg": 10.2,
+    "grams": 11.6,
+    "mode": "layer"
+   },
+   {
+    "name": "On its side",
+    "kg": 28.4,
+    "grams": 12.1,
+    "mode": "plastic"
+   }
+  ]
+ },
+ {
+  "id": "headphones",
+  "name": "Headphone hook",
+  "poses": [
+   {
+    "name": "Top face down",
+    "kg": 2.3,
+    "grams": 9.2,
+    "mode": "layer"
+   },
+   {
+    "name": "On its end",
+    "kg": 2.4,
+    "grams": 9.9,
+    "mode": "layer"
+   },
+   {
+    "name": "On its side",
+    "kg": 4.1,
+    "grams": 10.1,
+    "mode": "plastic"
+   }
+  ]
+ },
+ {
+  "id": "pull",
+  "name": "Drawer pull",
+  "poses": [
+   {
+    "name": "Standing on its feet",
+    "kg": 16.5,
+    "grams": 8.6,
+    "mode": "layer"
+   },
+   {
+    "name": "On its side",
+    "kg": 37.1,
+    "grams": 9.1,
+    "mode": "plastic"
+   }
+  ]
+ },
+ {
+  "id": "peg",
+  "name": "Tool peg",
+  "poses": [
+   {
+    "name": "Plate down",
+    "kg": 10.1,
+    "grams": 19,
+    "mode": "layer"
+   },
+   {
+    "name": "On its side",
+    "kg": 20.1,
+    "grams": 18.5,
+    "mode": "plastic"
+   }
+  ]
+ }
+]

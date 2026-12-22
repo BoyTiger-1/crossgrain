@@ -78,3 +78,5 @@ test('printer learning moves toward the test and narrows, and never trusts one s
   assert.ok(b.range[1] > a.range[1] && c.range[1] > b.range[1] && c.range[1] < 40 * KEEP); assert.ok(c.range[2] / c.range[0] < a.range[2] / a.range[0]);
 });
 test('tint colours: rest is magenta, pull is blue, squash is yellow', () => { const h = s => css(s).match(/\w\w/g).map(v => parseInt(v, 16)); const [r, g, b] = h(0); assert.ok(r > g && b > g); const p = h(.8); assert.ok(p[2] > p[0]); const q = h(-.9); assert.ok(q[0] > q[2]); });
+import { pack, unpack } from '../src/core/pack.js';
+test('saved solutions survive packing', () => { const b = unpack(pack(ha).buffer), S = strengths(MATERIALS.pla), f = a => breakLoad(combine(a.S, hook.dir), [1, 0, 0], S, a.use).load; near(f(b) / f(ha), 1, 1e-3); assert.equal(b.grid.nx, ha.grid.nx); });

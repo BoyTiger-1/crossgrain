@@ -84,6 +84,11 @@ export function toBed(n) {
   return [1 - x * x * k, -x * y * k, -x, -x * y * k, 1 - y * y * k, -y, x, y, z];
 }
 
+/** Same turn and the same drop as another mesh, so two files line up in a slicer. */
+export function transformLike(mesh, R, ref) {
+  const lo = [1e9, 1e9, 1e9], q = [ref, mesh].map(m => { const o = new Float32Array(m.pos.length); for (let i = 0; i < o.length; i++) { const r = i % 3, b = i - r; o[i] = R[r * 3] * m.pos[b] + R[r * 3 + 1] * m.pos[b + 1] + R[r * 3 + 2] * m.pos[b + 2]; } return o; });
+  for (let i = 0; i < q[0].length; i++) lo[i % 3] = Math.min(lo[i % 3], q[0][i]); for (let i = 0; i < q[1].length; i++) q[1][i] -= lo[i % 3]; return { pos: q[1], idx: mesh.idx };
+}
 export function transform(mesh, R, dropToBed = true) {
   const p = mesh.pos, q = new Float32Array(p.length); let lo = [1e9, 1e9, 1e9];
   for (let i = 0; i < p.length; i += 3) for (let r = 0; r < 3; r++) {
