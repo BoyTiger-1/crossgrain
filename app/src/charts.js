@@ -1,6 +1,7 @@
 // Small SVG charts. Every mark can be hovered or reached by keyboard, and each chart has a table beside it.
 export const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 export function plot({ w = 640, h = 420, x, y, xl, yl, xt, yt, pad = [18, 20, 50, 62], fx = v => v, fy = v => v }) {
+  if (innerWidth < 760) { w = Math.min(w, Math.max(300, innerWidth - 40)); h = Math.min(h, w); pad = [pad[0], 12, pad[2], Math.min(pad[3], 46)]; if (xt.length > 5) xt = xt.filter((_, i) => i % 2 === 0); } // draw at true size so the labels stay readable
   const [t, r, b, l] = pad, X = v => l + (v - x[0]) / (x[1] - x[0]) * (w - l - r), Y = v => h - b - (v - y[0]) / (y[1] - y[0]) * (h - t - b);
   const base = xt.map(v => `<text x="${X(v)}" y="${h - b + 23}" text-anchor="middle">${fx(v)}</text>`).join('') + yt.map(v => `<line class="ax" x1="${l}" x2="${w - r}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${l - 10}" y="${Y(v) + 5}" text-anchor="end">${fy(v)}</text>`).join('') + `<text x="${w - r}" y="${h - 4}" text-anchor="end">${esc(xl)}</text><text x="${l}" y="${t - 6}">${esc(yl)}</text>`;
   return { X, Y, wrap: (body, label) => `<svg class="chart" viewBox="0 0 ${w} ${h}" role="group" aria-label="${esc(label)}">${base}${body}</svg>` };

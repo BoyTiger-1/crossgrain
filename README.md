@@ -111,7 +111,3 @@ The five sample parts, the broken bracket picture and the icon were made for thi
 - Ulu et al. 2015, Enhancing the structural performance of additively manufactured objects through build orientation optimization, Journal of Mechanical Design 137. Source of the squeeze to stretch strength ratio.
 - Perroni-Scharf et al. 2025, [SustainaPrint](https://doi.org/10.1145/3746059.3747640)
 - Wyman, Sloan and Shirley 2013, Simple analytic approximations to the CIE XYZ color matching functions, JCGT 2(2)
-
-## AI use
-
-Claude, an AI model by Anthropic, was used throughout: research, code, tests, design and these documents.

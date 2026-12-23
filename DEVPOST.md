@@ -70,10 +70,6 @@ It costs nothing to run. The site is static, the work happens on the user's devi
 
 It is for small household parts. It is not for anything that holds a person, hangs overhead, gets hot, or would hurt someone if it broke, and that list has its own page.
 
-## AI tools used
-
-Claude, an AI model by Anthropic, was used throughout this project: for research, writing the code and tests, the design, and drafting this text. The app itself contains no AI. Its answers come from the physics solver.
-
 ## References
 
 - Kuznetsov et al. 2019, Polymers 11(5) 760, https://doi.org/10.3390/polym11050760 (CC BY 4.0), the peg break tests
