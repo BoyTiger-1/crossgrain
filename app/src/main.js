@@ -1,37 +1,47 @@
-import './style.css';
+import './css/base.css';
+import './css/pages.css';
+import './css/print.css';
 import { Stage } from './stage.js';
-import { fromSample, fromFile, cancelAll, settings } from './project.js';
-import home from './pages/home.js';
+import { shop, today } from './shop.js';
+import { cancelAll, callOf, plain, revive, fromSample } from './engine.js';
+import { nextUp } from './core/next.js';
+import { toast, undoLast, say } from './ui.js';
+import bench from './pages/bench.js';
 
 const lazy = f => async (...a) => (await f()).default(...a);
 const ROUTES = {
-  '': home, parts: lazy(() => import('./pages/parts.js')), trace: lazy(() => import('./pages/trace.js')), load: lazy(() => import('./pages/load.js')), turn: lazy(() => import('./pages/turn.js')),
-  fill: lazy(() => import('./pages/fill.js')), take: lazy(() => import('./pages/take.js')), printer: lazy(() => import('./pages/printer.js')), shelf: lazy(() => import('./pages/shelf.js')), proof: lazy(() => import('./pages/proof.js')), limits: lazy(() => import('./pages/limits.js')),
+  '': bench, bench, jobs: lazy(() => import('./pages/jobs.js')), job: lazy(() => import('./pages/job.js')), parts: lazy(() => import('./pages/parts.js')), batch: lazy(() => import('./pages/batch.js')), fix: lazy(() => import('./pages/fix.js')),
+  printers: lazy(() => import('./pages/printers.js')), breaks: lazy(() => import('./pages/breaks.js')), manual: lazy(() => import('./pages/manual.js')), trace: lazy(() => import('./pages/trace.js')), sheet: lazy(() => import('./pages/sheet.js')),
 };
-const TITLES = { parts: 'Choose a part', trace: 'Trace a broken part', load: 'Pull on it', turn: 'Which way up', fill: 'Where the plastic goes', take: 'Take it away', printer: 'Your printer', shelf: 'Your shelf', proof: 'Proof', limits: 'Limits' };
-const FLOW = [['load', 'Pull on it'], ['turn', 'Turn it'], ['fill', 'Fill it'], ['take', 'Take it away']];
-const view = document.querySelector('#view'), top = document.querySelector('#bar'), live = document.querySelector('#live');
-let stage; try { stage = new Stage(document.querySelector('#stage')); } catch { stage = null; }
+const TITLES = { bench: 'Bench', jobs: 'Jobs', job: 'Job', parts: 'Parts wall', batch: 'Check a batch', fix: 'Compare fixes', printers: 'Printers', breaks: 'Breaks', manual: 'Manual', trace: 'Copy a broken part', sheet: 'Safe-load sheet' };
+const DRAWERS = [['bench', 'Bench'], ['jobs', 'Jobs'], ['parts', 'Parts'], ['batch', 'Batch'], ['fix', 'Fixes'], ['printers', 'Printers'], ['breaks', 'Breaks'], ['manual', 'Manual']];
+const HOME = { '': 'bench', job: 'jobs', trace: 'parts', sheet: 'jobs' };
+const $ = s => document.querySelector(s), view = $('#view'), cabinet = $('#cabinet');
+const canvas = Object.assign(document.createElement('canvas'), { id: 'stage' }); canvas.setAttribute('aria-hidden', 'true'); let stage; try { stage = new Stage(canvas); } catch { stage = null; }
 
 export const app = {
-  stage, project: null, from: null,
-  say: t => { live.textContent = t; }, go: h => { location.hash = '#/' + h; },
-  use(p) { app.project = p; }, need() { return app.project ||= fromSample('hook'); },
-  steps(now) { return `<nav class="steps" aria-label="Steps">${FLOW.map(([k, n]) => `<a href="#/${k}" ${k === now ? 'aria-current="page"' : ''}>${n}</a>`).join('')}<span class="who"></span></nav>`; },
-  foot: `<footer><p>Crossgrain gives estimates for small household prints. Never use it for anything that holds a person, hangs overhead, or would hurt someone if it broke. <a href="#/limits">What it is not for</a></p><a href="#/proof">How it was checked</a><a href="#/printer">Your printer</a></footer>`,
+  stage, p: null, say, go: h => { location.hash = '#/' + h; }, /* open a page even if it is the one already open */ show: h => { if (location.hash === '#/' + h) route(); else app.go(h); },
+  /** The part on the bench. It is remembered between visits. */
+  async need() { if (app.p) return app.p; const b = shop.doc.bench; if (b) try { return app.p = await revive(b); } catch { /* its shape is gone */ } return app.use(await fromSample('hook')); },
+  use(p) { app.p = p; app.keep(); return p; }, keep() { const p = app.p; if (p) shop.change('', d => { d.bench = plain(p); }); },
 };
-const LOGO = `<svg viewBox="0 0 27 27" aria-hidden="true" stroke="currentColor" stroke-width="2.4"><path d="M0 3h15M0 9h13M0 15h11M0 21h9M20 1v25M25.500 1v25M14.500 14v12"/></svg>`;
-let ctl, turn = 0;
-async function route() {
-  const id = ++turn, [path, query] = location.hash.replace(/^#\/?/, '').split('?'), page = ROUTES[path] ? path : '';
-  ctl?.abort(); cancelAll(); ctl = new AbortController(); const { signal } = ctl;
-  if (query) { const code = new URLSearchParams(query).get('p'); if (code) try { app.project = fromFile(atob(code)); history.replaceState(null, '', '#/' + path); } catch { live.textContent = 'That link is damaged, so the coat hook is shown instead.'; } }
-  top.innerHTML = `<a class="logo" href="#/">${LOGO}Crossgrain</a><nav aria-label="Main">${[['parts', 'Check<i> a part</i>'], ['trace', 'Trace<i> a broken one</i>'], ['printer', '<i>Your </i>printer'], ['shelf', 'Shelf'], ['proof', 'Proof']].map(([k, n]) => `<a href="#/${k}" ${k === page || (k === 'parts' && FLOW.some(f => f[0] === page)) ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
-  document.title = page ? `${TITLES[page]} · Crossgrain` : 'Crossgrain: see where a 3D print snaps before you print it';
-  if (!stage) { view.innerHTML = '<section class="band"><h1>This browser cannot draw 3D</h1><p>Crossgrain needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></section>'; return; }
-  try { scrollTo(0, 0); await ROUTES[page](view, app, signal, () => id === turn); if (id !== turn) return; if (route.ran) view.focus({ preventScroll: true }); route.ran = true; view.dataset.ready = page || 'home'; }
-  catch (e) { if (id !== turn || e.message === 'CANCELLED') return; console.error(e); view.innerHTML = `<section class="band"><h1>That did not load</h1><p>Check your connection, then try again.</p><p class="row" style="margin-top:24px"><button onclick="location.reload()">Reload</button></p></section>`; }
+const LOGO = '<svg viewBox="0 0 27 27" aria-hidden="true" stroke="currentColor" stroke-width="2.6"><path d="M0 3h15M0 9h13M0 15h11M0 21h9M20 1v25M25.500 1v25M14.500 14v12"/></svg>';
+function drawers(page) {
+  const now = HOME[page] ?? page, due = nextUp(shop.doc.jobs, callOf, today()).length, tag = { jobs: due };
+  cabinet.innerHTML = `<div class="ply"><a href="#/" class="brand">${LOGO}Crossgrain</a></div><div class="drawers">${DRAWERS.map(([k, n], i) => `<a href="#/${k}" class="${i > 3 ? 'low' : ''}" ${k === now ? 'aria-current="page"' : ''}><span class="card">${n}</span>${tag[k] ? `<b class="dot" aria-label="${tag[k]} to do">${tag[k]}</b>` : ''}<i></i></a>`).join('')}<button type="button" class="more" aria-expanded="false" ${DRAWERS.slice(4).some(d => d[0] === now) ? 'data-on' : ''}><span class="card">More</span><i></i></button></div>`;
+  cabinet.classList.remove('open'); $('.more').addEventListener('click', e => { const o = cabinet.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
 }
-addEventListener('hashchange', route); route();
-if (/crossgrain-test/.test(navigator.userAgent)) window.__app = app;
-void settings;
+let ctl, turn = 0, last;
+async function route() {
+  const id = ++turn, [path, query] = location.hash.replace(/^#\/?/, '').split('?'), page = ROUTES[path] ? path : ''; ctl?.abort(); cancelAll(); ctl = new AbortController(); const { signal } = ctl, args = new URLSearchParams(query);
+  document.body.dataset.page = page || 'home'; drawers(page); document.title = page ? `${TITLES[page]} · Crossgrain` : 'Crossgrain: will the print hold?'; delete view.dataset.ready; $('#printing')?.remove();
+  try {
+    if (!stage) { view.innerHTML = '<section class="oops"><h1>This browser cannot draw 3D</h1><p>Crossgrain needs WebGL 2. Try a current Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></section>'; return; }
+    if (last !== path) scrollTo(0, 0); await ROUTES[page](view, app, signal, () => id === turn, args); if (id !== turn) return; if (last !== undefined && last !== path) { view.focus({ preventScroll: true }); view.firstElementChild?.classList.add('arrive'); } last = path; view.dataset.ready = page || 'home';
+  } catch (e) { if (id !== turn || e.message === 'CANCELLED') return; console.error(e); view.innerHTML = '<section class="oops"><h1>That drawer is stuck.</h1><p>Something did not load. Your jobs and parts are safe. Check the connection, then try again.</p><p><button class="btn" onclick="location.reload()">Try again</button></p></section>'; }
+}
+addEventListener('redraw', route); addEventListener('hashchange', route);
+addEventListener('keydown', e => { if ((e.metaKey || e.ctrlKey) && !e.shiftKey && e.key === 'z' && !e.target.closest('input,textarea,select')) { e.preventDefault(); undoLast(); } if (e.key === 'Escape') cabinet.classList.remove('open'); });
+shop.addEventListener('lost', () => toast('This browser will not save your work. Use Manual, then Your data, to keep a copy as a file.', { bad: true }));
+document.fonts?.ready.then(() => { stage && (stage.dirty = true); });
+await shop.load(); route(); if (/crossgrain-test/.test(navigator.userAgent)) window.__app = Object.assign(app, { shop });

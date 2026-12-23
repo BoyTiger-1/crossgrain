@@ -2,17 +2,17 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Crossgrain: see where a 3D print snaps before you print it</title>
-<meta name="description" content="Pull on a 3D-printed part in your browser, see where it breaks, find the strongest way up and put plastic only where it is needed.">
-<meta name="theme-color" content="#8a1f72">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Crossgrain: will the print hold?</title>
+<meta name="description" content="A workbench for people who print parts for other people. Check what a 3D print will hold, fix it before you print it, and keep track of every job.">
+<meta name="theme-color" content="#ecb234">
 <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body>
 <a class="skip" href="#view">Skip to content</a>
-<canvas id="stage" aria-hidden="true"></canvas>
-<header id="bar"></header>
-<main id="view" tabindex="-1"><h1 class="boot">See where it snaps before you print it.</h1><noscript><p>Crossgrain runs its physics in your browser, so it needs JavaScript.</p></noscript></main>
+<main id="view" tabindex="-1"><section class="boot"><h1><span>Will it</span> <span>hold?</span></h1><noscript><p>Crossgrain works everything out in your browser, so it needs JavaScript.</p></noscript></section></main>
+<nav id="cabinet" aria-label="Drawers"></nav>
+<div id="toast" role="status"></div>
 <div id="live" class="sr" aria-live="polite"></div>
 <script type="module" src="./src/main.js"></script>
 </body>
