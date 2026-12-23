@@ -7,7 +7,7 @@ body { min-height: 100svh; overflow-x: clip; }
 #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 0; }
 header, main { position: relative; z-index: 1; }
 header { z-index: 6; }
-main, main:focus-visible { outline: 0; min-height: calc(100svh - var(--top)); }
+main, main:focus-visible { outline: 0; min-height: calc(100svh - var(--top)); } main:has(> footer) { display: flex; flex-direction: column; } main:has(> footer) > * { flex: none; width: 100%; } main > footer { margin-top: auto; }
 main > * { position: relative; }
 .over { position: relative; z-index: 2; }
 h1, h2, .big { font-family: 'Funnel Display Variable', sans-serif; font-weight: 400; letter-spacing: -.045em; line-height: .96; text-wrap: balance; }
@@ -25,7 +25,7 @@ a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px;
 header { height: var(--top); display: flex; align-items: center; gap: 30px; padding: 0 var(--m); z-index: 6; }
 .logo { display: flex; align-items: center; gap: 11px; text-decoration: none; font: 500 22px/1 'Funnel Display Variable', sans-serif; letter-spacing: -.03em; margin-right: auto; }
 .logo svg { width: 27px; height: 27px; }
-header nav { display: flex; gap: 28px; } header nav a { text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent; } header nav a:hover, header nav a[aria-current] { border-color: #fff; }
+header nav { display: flex; gap: 28px; } header nav i { font-style: normal; } header nav a { white-space: pre; } header nav a { text-decoration: none; padding: 9px 0; border-bottom: 2px solid transparent; } header nav a:hover, header nav a[aria-current] { border-color: #fff; }
 
 button, .btn { font: 600 17px/1 'Funnel Sans Variable', sans-serif; cursor: pointer; border: 0; border-radius: 0; background: #fff; color: var(--deep); padding: 17px 22px; text-decoration: none; display: inline-block; transition: background .2s, color .2s; }
 button:hover, .btn:hover { background: var(--squash); } button:disabled { opacity: .5; cursor: default; }
@@ -118,8 +118,8 @@ table { width: 100%; border-collapse: collapse; font-size: 16px; } th { text-ali
 @media (max-width: 1100px) { .work { grid-template-columns: minmax(0, 1fr) 360px; } .opts { grid-template-columns: 1fr 1fr; } .opts .btn { margin: 14px var(--m); } .dock { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 760px) {
   :root { --top: 104px; } html { font-size: 16px; }
-  header { flex-wrap: wrap; gap: 0 18px; align-content: center; } .logo { width: 100%; } header nav { gap: 18px; width: 100%; overflow-x: auto; } header nav a { padding: 5px 0; white-space: nowrap; }
-  .pin { min-height: 600px; } .pin .live { width: 100%; top: 33%; height: 38%; } .say { width: auto; right: var(--m); top: calc(var(--top) + 6px); } .say h1, .say h2 { font-size: clamp(2.7rem, 13vw, 3.6rem); max-width: 11ch; } .say p { margin-top: 12px; font-size: 16px; max-width: 34ch; } .dock { grid-template-columns: 1fr; gap: 8px; bottom: 14px; } .dock .hint { display: none; } .dock .pick label { padding: 5px 0; } .dock .pick legend { display: none; } .dock .btn { text-align: center; padding: 14px; }
+  header { flex-wrap: wrap; gap: 0 18px; align-content: center; } .logo { width: 100%; } header nav { width: 100%; justify-content: space-between; gap: 0; } header nav i { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } header nav a { text-transform: none; } header nav a::first-letter { text-transform: uppercase; } header nav a { padding: 5px 0; white-space: nowrap; }
+  .pin { min-height: 600px; } .pin .live { width: 100%; top: 40%; height: 31%; } .say { width: auto; right: var(--m); top: calc(var(--top) + 6px); } .say h1, .say h2 { font-size: clamp(2.7rem, 13vw, 3.6rem); max-width: 11ch; } .say p { margin-top: 12px; font-size: 16px; max-width: 34ch; } .dock { grid-template-columns: 1fr; gap: 8px; bottom: 14px; } .dock .hint { display: none; } .dock .pick label { padding: 5px 0; } .dock .pick legend { display: none; } .dock .btn { text-align: center; padding: 14px; }
   .two, .strand, .head, .take, .empty, .read, .proof .lead, .checks, .cols { grid-template-columns: minmax(0, 1fr); } .strand { gap: 8px; } .bar i { width: calc(var(--k) * 58%); } .band { padding: 70px var(--m); } .head .row { justify-content: flex-start; }
   .work, .turn, .fill, .trace, .bench { display: block; height: auto; min-height: 0; } .work .live, .fill .live, .bench .live { height: 52svh; min-height: 360px; position: relative; } .side, .fill .side, .trace .side, .bench .side { padding: 18px var(--m) 34px; }
   .turn .live { height: 58svh; } .turn .ball { height: 420px; } .ballhead { left: var(--m); } .opts { grid-template-columns: 1fr; } .opts button { border-right: 0; border-bottom: 1px solid var(--line); }

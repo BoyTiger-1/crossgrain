@@ -10,7 +10,7 @@ const ROUTES = {
 };
 const TITLES = { parts: 'Choose a part', trace: 'Trace a broken part', load: 'Pull on it', turn: 'Which way up', fill: 'Where the plastic goes', take: 'Take it away', printer: 'Your printer', shelf: 'Your shelf', proof: 'Proof', limits: 'Limits' };
 const FLOW = [['load', 'Pull on it'], ['turn', 'Turn it'], ['fill', 'Fill it'], ['take', 'Take it away']];
-const view = document.querySelector('#view'), top = document.querySelector('#top'), live = document.querySelector('#live');
+const view = document.querySelector('#view'), top = document.querySelector('#bar'), live = document.querySelector('#live');
 let stage; try { stage = new Stage(document.querySelector('#stage')); } catch { stage = null; }
 
 export const app = {
@@ -26,7 +26,7 @@ async function route() {
   const id = ++turn, [path, query] = location.hash.replace(/^#\/?/, '').split('?'), page = ROUTES[path] ? path : '';
   ctl?.abort(); cancelAll(); ctl = new AbortController(); const { signal } = ctl;
   if (query) { const code = new URLSearchParams(query).get('p'); if (code) try { app.project = fromFile(atob(code)); history.replaceState(null, '', '#/' + path); } catch { live.textContent = 'That link is damaged, so the coat hook is shown instead.'; } }
-  top.innerHTML = `<a class="logo" href="#/">${LOGO}Crossgrain</a><nav aria-label="Main">${[['parts', 'Check a part'], ['trace', 'Trace a broken one'], ['printer', 'Your printer'], ['shelf', 'Shelf'], ['proof', 'Proof']].map(([k, n]) => `<a href="#/${k}" ${k === page || (k === 'parts' && FLOW.some(f => f[0] === page)) ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
+  top.innerHTML = `<a class="logo" href="#/">${LOGO}Crossgrain</a><nav aria-label="Main">${[['parts', 'Check<i> a part</i>'], ['trace', 'Trace<i> a broken one</i>'], ['printer', '<i>Your </i>printer'], ['shelf', 'Shelf'], ['proof', 'Proof']].map(([k, n]) => `<a href="#/${k}" ${k === page || (k === 'parts' && FLOW.some(f => f[0] === page)) ? 'aria-current="page"' : ''}>${n}</a>`).join('')}</nav>`;
   document.title = page ? `${TITLES[page]} · Crossgrain` : 'Crossgrain: see where a 3D print snaps before you print it';
   if (!stage) { view.innerHTML = '<section class="band"><h1>This browser cannot draw 3D</h1><p>Crossgrain needs WebGL 2. Try a current version of Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></section>'; return; }
   try { scrollTo(0, 0); await ROUTES[page](view, app, signal, () => id === turn); if (id !== turn) return; if (route.ran) view.focus({ preventScroll: true }); route.ran = true; view.dataset.ready = page || 'home'; }

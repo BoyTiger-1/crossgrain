@@ -59,11 +59,13 @@ export function analyse(mesh, { holds, load, up = [0, 0, 1], shell = { wall: 1.2
 }
 
 /** Which cells come away when the part parts at `at` across plane normal m? 1 = held side, 2 = loose side, 0 = empty. */
-export function splitPieces(a, at, m, holdNodes) {
+/** Break the part along the layer through the weakest cell. If that layer still hangs on both sides (it passes behind the screws, say), use the nearest layer that lets the pulled side go. */
+export function splitPieces(a, at, m, holdNodes) { let first; for (const k of [0, 1, -1, 2, -2, 3, -3, 4, -4, 5, -5, 6, -6]) { const s = splitAt(a, at, m, holdNodes, k); first ||= s; if (s.apart) return s; } return first; }
+function splitAt(a, at, m, holdNodes, shift) {
   const { nx, ny, nz, h, o, frac } = a.grid, c0 = a.cell[at], P = c => [o[0] + (c % nx + .5) * h, o[1] + ((c / nx | 0) % ny + .5) * h, o[2] + ((c / (nx * ny) | 0) + .5) * h];
-  const q = P(c0), d0 = q[0] * m[0] + q[1] * m[1] + q[2] * m[2], cut = new Uint8Array(frac.length), dist = c => { const p = P(c); return p[0] * m[0] + p[1] * m[1] + p[2] * m[2] - d0; };
+  const q = P(c0), d0 = q[0] * m[0] + q[1] * m[1] + q[2] * m[2] + shift * h, cut = new Uint8Array(frac.length), dist = c => { const p = P(c); return p[0] * m[0] + p[1] * m[1] + p[2] * m[2] - d0; };
   for (let i = 0; i < a.cell.length; i++) { const c = a.cell[i]; if (Math.abs(dist(c)) < h * 0.87) cut[c] = 1; }
-  const cc = components(cut, nx, ny, nz), pieceAt = cc.lab[c0], hold = new Set(holdNodes);
+  const cc = components(cut, nx, ny, nz), pieceAt = cc.lab[c0] || -1, hold = new Set(holdNodes);
   const nodeCells = n => { const nnx = nx + 1, nny = ny + 1, x = n % nnx, y = (n / nnx | 0) % nny, z = n / (nnx * nny) | 0, l = []; for (let i = 0; i < 8; i++) { const X = x - (i & 1), Y = y - (i >> 1 & 1), Z = z - (i >> 2); if (X >= 0 && Y >= 0 && Z >= 0 && X < nx && Y < ny && Z < nz) l.push(X + nx * (Y + ny * Z)); } return l; };
   let all = false, lab, loose;
   for (;;) {
