@@ -129,3 +129,4 @@ table { width: 100%; border-collapse: collapse; font-size: 16px; } th { text-ali
 }
 @media (prefers-reduced-motion: reduce) { *, *::before { transition: none !important; } }
 @media print { header, .steps, .get, footer, #stage, .skip { display: none !important; } html, body { background: #fff; } .take { display: block; padding: 0; } .sheet { padding: 0; min-height: 0; } .sheet figure { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+.dock { pointer-events: none; } .dock > :not(span) { pointer-events: auto; }
