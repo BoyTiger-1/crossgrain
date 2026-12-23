@@ -25,9 +25,12 @@ No account, no file needed, five presses and one field to a finished job. In a s
 | The names of the second and third papers were hidden behind the first | both | Each name sits on the part that sticks out |
 | "All 1 job" | both | "See every job" |
 | Weight on the hook showed 2.0 kg against a limit of 2.0 kg, and it failed | both | Limits are rounded down, never up |
-| Blank Breaks page asked for a break with no idea what one looks like | both | The lab's published breaks are already on the chart |
-| Blank Printers page: why would I do this? | both | It says how wide the guess is without a test, and shows the bottle and strip |
-| Not ready with a part of my own | both | "See a workshop in use" fills a made-up one, marked as made up, cleared in one press |
+
+Three empty pages were planned so they would not be blank:
+
+- Breaks opens with the lab's published breaks already on its chart, so you can see what a comparison looks like.
+- Printers says how wide the guess is without a test, and shows the strip and the bottle.
+- With no part of your own, "See a workshop in use" fills in a made-up one. It is marked as made up and clears in one press.
 
 ## Still open
 

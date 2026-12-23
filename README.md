@@ -107,8 +107,8 @@ Creep, heat, sunlight, moisture, repeated loads, impacts, crushing under screws,
 
 ## Tests
 
-- `npm test`: @UNIT@ unit tests of the solver, strength rules, tracing, verdicts, calibration, checklist, calendar and file export.
-- `npm run e2e`: @E2E@ browser tests. They follow a job from request to hand-over, print the papers, open a shared sheet, check a batch with a damaged file in it, log breaks, undo, export and import a workshop, and check every page at four sizes for sideways scroll, unnamed controls and tiny text.
+- `npm test`: 38 unit tests of the solver, strength rules, tracing, verdicts, calibration, checklist, calendar and file export.
+- `npm run e2e`: 28 browser tests. They follow a job from request to hand-over, print the papers, open a shared sheet, check a batch with a damaged file in it, log breaks, undo, export and import a workshop, and check every page at four sizes for sideways scroll, unnamed controls and tiny text.
 
 The browser tests ran in headless Chromium only. Safari, Firefox and real phones are untested.
 
