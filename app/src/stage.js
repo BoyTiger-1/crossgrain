@@ -81,7 +81,7 @@ export class Part {
 const white = (o = {}) => new T.MeshBasicMaterial({ color: 0xffffff, ...o });
 export class Stage {
   constructor(canvas) {
-    this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.setScissorTest(true); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.autoClear = false;
+    this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: false }); this.r.setClearColor(new T.Color().setRGB(135 / 255, 32 / 255, 111 / 255), 1); this.r.setPixelRatio(Math.min(2, devicePixelRatio)); this.r.setScissorTest(true); this.r.outputColorSpace = T.LinearSRGBColorSpace; this.r.autoClear = false;
     this.views = new Set(); this.tweens = new Set(); this.dirty = true; const f = t => { this.frame(t); this.raf = requestAnimationFrame(f); }; requestAnimationFrame(f);
     addEventListener('resize', () => { this.dirty = true; }); addEventListener('scroll', () => { this.dirty = true; }, { passive: true });
   }

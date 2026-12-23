@@ -26,7 +26,7 @@ export default async function load(root, app, signal) {
     const v = rig.v;
     if (!v) { head.innerHTML = busy ? '<h1>Working it out</h1>' : `<h1>${mode === 'push' ? 'Now, where is it pulled?' : 'Where is it held?'}</h1><p>Turn the part by dragging. White stripes show what is fixed. The ring shows the pull.</p>`; return; }
     const [say, why] = judge(v, p.want);
-    head.innerHTML = `<p class="lab">${rig.broken ? 'Snapped at about' : 'Snaps at about'}</p><p class="answer">${fmt(v.kg).replace(' ', '<span class="sr"> </span><small style="font-size:.36em;letter-spacing:-.03em;margin-left:.15em">')}</small></p><p style="margin-top:14px">${v.mode === 'layer' ? 'The layers peel apart first. Turning it may help.' : 'The plastic itself gives first, so this way up is already a good one.'}</p>
+    head.innerHTML = `<h1 class="sr">Pull on the ${esc(p.name.toLowerCase())}</h1><p class="lab">${rig.broken ? 'Snapped at about' : 'Snaps at about'}</p><p class="answer">${fmt(v.kg).replace(' ', '<span class="sr"> </span><small style="font-size:.36em;letter-spacing:-.03em;margin-left:.15em">')}</small></p><p style="margin-top:14px">${v.mode === 'layer' ? 'The layers peel apart first. Turning it may help.' : 'The plastic itself gives first, so this way up is already a good one.'}</p>
     <div class="pair" style="margin-top:18px"><div class="fig"><span class="lab">Everyday limit</span><b>${fmt(v.everyday)}</b></div><div class="fig"><span class="lab">Could be anywhere from</span><b>${fmt(v.low).replace(/ .*/, '')} to ${fmt(v.high)}</b></div></div>
     <p class="note" style="margin-top:18px"><b>Will it hold ${fmt(p.want)}? ${say}.</b> ${why}</p>`;
   };

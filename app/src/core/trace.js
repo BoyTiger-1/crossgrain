@@ -59,7 +59,9 @@ export function traceImage(rgba, w, h, { threshold, gap = 0 } = {}) {
   const me = (x, y) => x >= 0 && y >= 0 && x < w && y < h && lab[y * w + x] === inner.id, solid = new Uint8Array(mask.length); for (let i = 0; i < mask.length; i++) solid[i] = lab[i] === inner.id ? 1 : 0;
   const bg = blobs(solid, w, h, false), eps = Math.max(.7, w / 900), holes = [];
   for (const b of bg.out) if (!b.edge && b.n > Math.max(30, inner.n * .0015)) holes.push(simplify(relax(outline((x, y) => x >= 0 && y >= 0 && x < w && y < h && bg.lab[y * w + x] === b.id, w, h), 6), eps * .7));
-  const big = out.filter(o => !o.edge && o.n > inner.n * .08).length;
+  // Another big blob right beside this one is probably the other half (a ruler sits further away).
+  const near = dist2(solid, w, h, true), gapTo = new Float64Array(out.length + 1).fill(1e9); for (let i = 0; i < lab.length; i++) if (lab[i]) gapTo[lab[i]] = Math.min(gapTo[lab[i]], near[i]);
+  const big = 1 + out.filter(o => o.id !== inner.id && o.n > inner.n * .08 && gapTo[o.id] < (w * .05) ** 2).length;
   return { threshold: t, outline: simplify(relax(outline(me, w, h), 6), eps), holes, pieces: big, area: inner.n };
 }
 export const toMillimetres = (pts, mmPerPx, h) => pts.map(([x, y]) => [x * mmPerPx, (h - y) * mmPerPx]);
