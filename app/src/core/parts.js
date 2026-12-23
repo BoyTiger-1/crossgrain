@@ -96,3 +96,10 @@ export function extrudeOutline(outline, holes, thick, triangulate) {
   for (const r of [o, ...hs]) r.forEach((p, i) => { const q = r[(i + 1) % r.length]; out.push(...p, 0, ...q, 0, ...q, thick, ...p, 0, ...q, thick, ...p, thick); });
   return weld(Float32Array.from(out), 1e-4);
 }
+
+/** Bend-test strip: 8 x 4 mm, a hole 60 mm above the raised line. Printed standing up. */
+export const STRIP_PART = {
+  lo: [-10, -10, 0], hi: [10, 10, 74], cell: 0.6,
+  sdf(x, y, z) { let d = min(box(x, y, z, [-4, -2, 0], [4, 2, 74]), box(x, y, z, [-9, -9, 0], [9, 9, 1.6]), box(x, y, z, [-4.6, -2.6, 5], [4.6, 2.6, 6])); return max(d, 1.8 - hypot(x, z - 66)); },
+  holds: [{ p: [0, 0, 0], r: 13 }, { p: [0, 0, 3], r: 5.4 }], load: { p: [0, 2, 66], r: 4, n: [0, 1, 0] }, dir: [0, 1, 0],
+};

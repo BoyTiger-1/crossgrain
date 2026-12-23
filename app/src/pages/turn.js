@@ -14,7 +14,7 @@ export function options(mesh, kgOf, up, dirs) {
   const add = (label, o) => { if (o && !out.some(q => dot(q.n, o.n) > .985)) out.push({ label, ...o }); };
   add('As it is now', { n: up, kg: kgOf(up), ...bedStats(mesh, up) });
   if (ok.length) { const top = Math.max(...ok.map(f => f.kg)); add('Strongest lying flat', ok.filter(f => f.kg > top * .95).sort((a, b) => a.support - b.support)[0]); add('Least scaffolding', [...ok].sort((a, b) => a.support - b.support || b.kg - a.kg)[0]); }
-  const any = dirs.map(n => ({ n, kg: kgOf(n) })).sort((a, b) => b.kg - a.kg)[0]; add('Strongest at any tilt', { ...any, ...bedStats(mesh, any.n) });
+  const any = dirs.map(n => ({ n, kg: kgOf(n) })).sort((a, b) => b.kg - a.kg)[0]; if (!out.some(q => q.kg > any.kg * .96)) add('Strongest at any tilt', { ...any, ...bedStats(mesh, any.n) });
   if (out.length < 4 && ok.length) add('Weakest lying flat', [...ok].sort((a, b) => a.kg - b.kg)[0]);
   return out;
 }
