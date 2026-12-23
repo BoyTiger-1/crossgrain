@@ -1,0 +1,1 @@
+export{a as shoot}from"./stage-BIDz9VLM.js";
