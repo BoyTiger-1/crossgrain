@@ -1,1 +1,40 @@
-export default async root => { root.innerHTML = '<h1>trace</h1>'; };
+import { Part, T } from '../stage.js';
+import { traceImage, toMillimetres } from '../core/trace.js';
+import { extrudeOutline } from '../core/parts.js';
+import { fromMesh } from '../engine.js';
+import { plural } from '../ui.js';
+import { bounds } from '../core/mesh.js';
+
+/** A drawn stand-in for a photo: a cupboard latch in two pieces next to a ruler. */
+export function drawSample() {
+  const c = document.createElement('canvas'); c.width = 1000; c.height = 760; const x = c.getContext('2d'); x.fillStyle = '#f3efe4'; x.fillRect(0, 0, 1000, 760); const g = x.createRadialGradient(420, 300, 60, 500, 380, 720); g.addColorStop(0, 'rgba(255,255,255,.6)'); g.addColorStop(1, 'rgba(110,100,80,.3)'); x.fillStyle = g; x.fillRect(0, 0, 1000, 760);
+  const latch = new Path2D('M250 200 q0 -46 46 -46 h84 q46 0 46 46 v96 q0 26 26 26 h196 q60 0 60 56 v66 q0 24 -24 24 h-22 q-22 0 -22 -24 v-34 q0 -22 -22 -22 h-196 v78 q0 46 -46 46 h-80 q-46 0 -46 -46 z'), hole = y => { latch.moveTo(371, y); latch.arc(337, y, 34, 0, 7); }; hole(214); hole(446);
+  const half = (clip, dx, a) => { x.save(); x.translate(dx, 0); x.rotate(a); x.beginPath(); clip.forEach((p, i) => i ? x.lineTo(...p) : x.moveTo(...p)); x.clip(); x.shadowColor = 'rgba(40,20,36,.35)'; x.shadowBlur = 5; x.shadowOffsetY = 3; x.fillStyle = '#2f6f8f'; x.fill(latch, 'evenodd'); x.restore(); }, crack = [[486, 250], [474, 316], [488, 342], [470, 366], [482, 400], [476, 460]];
+  half([[0, 0], [500, 0], ...crack, [470, 760], [0, 760]], 0, 0); half([[1000, 0], [500, 0], ...crack, [470, 760], [1000, 760]], 8, 0);
+  x.fillStyle = '#f6d24a'; x.fillRect(150, 620, 700, 76); x.fillStyle = '#1d1a14'; x.font = '600 21px sans-serif'; for (let i = 0; i <= 100; i++) { const X = 160 + i * 6.8, h = i % 10 ? i % 5 ? 14 : 22 : 32; x.fillRect(X, 620, 1.6, h); if (i % 10 === 0) x.fillText(i, X - (i ? 11 : 4), 678); }
+  return { canvas: c, a: [160, 632], b: [160 + 50 * 6.8, 632], mm: 50 };
+}
+export default async function trace(root, app, signal) {
+  root.innerHTML = `<section class="desk tracing"><div class="photo"><canvas id="pic" role="img" aria-label="Your picture with the traced outline"></canvas><i class="tape a"></i><i class="tape b"></i></div><div class="paper pad tools"><h1>Copy a broken part</h1><p id="msg">Lay the pieces together on plain paper beside a ruler and take the picture from straight above. This one is a drawing you can practise on.</p>
+  <div class="see live" aria-hidden="true"></div>
+  <label><span>Close the crack</span><input type="range" id="gap" min="0" max="26" value="0"></label><label><span>How dark counts as part</span><input type="range" id="thr" min="8" max="180"></label>
+  <div class="duo"><label><span>Between the two pins</span><span class="with"><input type="number" id="mm" min="1" max="1000" step="0.5"><i>mm</i></span></label><label><span>How thick</span><span class="with"><input type="number" id="thick" min="1" max="100" step="0.5" value="8"><i>mm</i></span></label></div>
+  <p id="size" aria-live="polite"></p><div class="row"><button class="btn" id="use">Put it on the bench</button><label class="btn plain pick" tabindex="0" role="button" id="filelab">Open a picture<input type="file" id="file" accept="image/*" class="sr" tabindex="-1"></label></div></div></section>`; app.stage.mount(root.querySelector('.see'));
+  const $ = s => root.querySelector(s), cv = $('#pic'), cx = cv.getContext('2d'), see = $('.see'); let img, data, W, H, pins, t, mesh, view, part;
+  signal.addEventListener('abort', () => { view?.remove(); part?.dispose(); });
+  const fit = () => { const w = cv.clientWidth, h = cv.clientHeight, k = Math.min(w / W, h / H), d = Math.min(2, devicePixelRatio); if (cv.width !== w * d) { cv.width = w * d; cv.height = h * d; } return { k, x: (w - W * k) / 2, y: (h - H * k) / 2, d }; };
+  const load = (src, a, b, mm) => { const s = Math.min(1, 1000 / Math.max(src.width, src.height)); W = Math.round(src.width * s); H = Math.round(src.height * s); const c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(src, 0, 0, W, H); img = c; data = x.getImageData(0, 0, W, H).data; pins = [a || [W * .2, H * .9], b || [W * .8, H * .9]]; $('#mm').value = mm || 100; const q = traceImage(data, W, H); $('#thr').value = q.threshold; work(true); };
+  function work(fresh) {
+    t = traceImage(data, W, H, { threshold: +$('#thr').value, gap: +$('#gap').value }); const k = +$('#mm').value / Math.hypot(pins[0][0] - pins[1][0], pins[0][1] - pins[1][1]), thick = +$('#thick').value; mesh = null;
+    if (t.outline && t.outline.length > 2 && k > 0 && thick > 0) { const m = extrudeOutline(toMillimetres(t.outline, k, H), t.holes.map(h => toMillimetres(h, k, H)), thick, (o, hs) => T.ShapeUtils.triangulateShape(o.map(p => new T.Vector2(...p)), hs.map(h => h.map(p => new T.Vector2(...p))))); const pos = new Float32Array(m.pos.length); for (let i = 0; i < pos.length; i += 3) { pos[i] = m.pos[i]; pos[i + 1] = -m.pos[i + 2]; pos[i + 2] = m.pos[i + 1]; } mesh = { pos, idx: m.idx }; const lo = bounds(mesh).lo; for (let i = 0; i < pos.length; i++) pos[i] -= lo[i % 3]; }
+    $('#use').disabled = !mesh; const s = mesh && bounds(mesh).size; $('#size').innerHTML = !mesh ? 'No part found. Use plain paper with a clear border around the part.' : t.pieces > 1 ? '<b>Two pieces found.</b> Slide “Close the crack” until they join.' : `<b>One piece, ${s[0].toFixed(0)} × ${s[2].toFixed(0)} mm,</b> with ${plural(t.holes.length, 'hole')}. Check that against the real one.`;
+    if (view) { view.remove(); part.dispose(); view = null; } if (mesh) { part = new Part(mesh); part.up([0, 1, 0]); view = app.stage.view({ el: see, part, yaw: -1.15, pitch: .3, zoom: 1.05 }); } draw(); void fresh;
+  }
+  function draw() { const f = fit(); cx.setTransform(f.d, 0, 0, f.d, 0, 0); cx.fillStyle = '#efe9da'; cx.fillRect(0, 0, cv.width, cv.height); cx.translate(f.x, f.y); cx.scale(f.k, f.k); cx.drawImage(img, 0, 0); cx.lineWidth = 3 / f.k; cx.lineJoin = 'round'; cx.strokeStyle = '#1d1a14'; cx.fillStyle = 'rgba(255,203,61,.55)'; if (t.outline) { cx.beginPath(); for (const r of [t.outline, ...t.holes]) { r.forEach((p, i) => i ? cx.lineTo(...p) : cx.moveTo(...p)); cx.closePath(); } cx.fill('evenodd'); cx.stroke(); } cx.strokeStyle = '#d8412a'; cx.beginPath(); cx.moveTo(...pins[0]); cx.lineTo(...pins[1]); cx.stroke(); for (const p of pins) { cx.beginPath(); cx.arc(...p, 11 / f.k, 0, 7); cx.fillStyle = '#fff'; cx.fill(); cx.lineWidth = 4 / f.k; cx.stroke(); } }
+  let grab = -1; const at = e => { const f = fit(), r = cv.getBoundingClientRect(); return [(e.clientX - r.left - f.x) / f.k, (e.clientY - r.top - f.y) / f.k, f.k]; }, on = (el, ty, f) => el.addEventListener(ty, f, { signal });
+  on(cv, 'pointerdown', e => { const [x, y, k] = at(e); grab = pins.findIndex(p => Math.hypot(p[0] - x, p[1] - y) < 30 / k); if (grab >= 0) cv.setPointerCapture(e.pointerId); }); on(cv, 'pointermove', e => { if (grab < 0) return; const [x, y] = at(e); pins[grab] = [Math.max(0, Math.min(W, x)), Math.max(0, Math.min(H, y))]; draw(); }); on(cv, 'pointerup', () => { if (grab >= 0) { grab = -1; work(); } });
+  for (const i of ['#gap', '#thr', '#mm', '#thick']) on($(i), 'input', () => work()); on(window, 'resize', draw);
+  on($('#filelab'), 'keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $('#file').click(); } }); on($('#file'), 'change', async e => { const f = e.target.files[0]; if (!f) return; try { const b = await createImageBitmap(f, { imageOrientation: 'from-image' }); $('#gap').value = 0; load(b); $('#msg').textContent = 'Drag the two white pins to a length you know, such as 100 mm on the ruler, and type it below.'; } catch { $('#msg').innerHTML = '<b role="alert">That picture could not be opened. Try a JPG or PNG.</b>'; } });
+  on($('#use'), 'click', async () => { const p = await fromMesh(mesh, 'Traced part'); p.up = [0, 1, 0]; app.use(p); app.go('bench'); });
+  const s = drawSample(); load(s.canvas, s.a, s.b, s.mm);
+}

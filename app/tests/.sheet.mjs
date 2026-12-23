@@ -1,0 +1,3 @@
+import { chromium } from 'playwright-core'; import { readFileSync } from 'node:fs';
+const [out, cols, maxh, ...f] = process.argv.slice(2), b = await chromium.launch({ executablePath: process.env.CHROME }), p = await b.newPage({ viewport: { width: 1600, height: 900 } });
+await p.setContent(`<body style="margin:0;background:#888;display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;align-items:start;grid-auto-rows:max-content">${f.map(x => `<div style="max-height:${maxh}px;overflow:hidden"><img style="width:100%;display:block" src="data:image/png;base64,${readFileSync(x).toString('base64')}"></div>`).join('')}`); await p.waitForTimeout(300); await p.screenshot({ path: out, fullPage: true }); await b.close();
