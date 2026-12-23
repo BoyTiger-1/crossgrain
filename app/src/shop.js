@@ -28,7 +28,7 @@ export const shop = Object.assign(new EventTarget(), {
   /** Change the document. `name` is what the undo message calls it; leave it out for changes nobody would undo. */
   change(name, f) { if (name) { this.past.push({ name, was: JSON.stringify(this.doc) }); if (this.past.length > 40) this.past.shift(); } const r = f(this.doc); this.save(); this.dispatchEvent(new CustomEvent('change', { detail: name })); return r; },
   undo() { const p = this.past.pop(); if (!p) return null; const sums = this.doc.sums; this.doc = JSON.parse(p.was); this.doc.sums = { ...sums, ...this.doc.sums }; this.save(); this.dispatchEvent(new CustomEvent('change', { detail: 'undo' })); return p.name; },
-  save() { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 150); },
+  save() { clearTimeout(this.timer); this.timer = setTimeout(() => this.flush(), 30); },
   async flush() { clearTimeout(this.timer); try { await store('doc', 'readwrite', s => s.put(JSON.parse(JSON.stringify(this.doc)), 'shop')); this.kept = true; } catch { if (this.kept) this.dispatchEvent(new Event('lost')); this.kept = false; } },
   async keepShape(key, mesh) { this.shapes.set(key, mesh); try { await store('mesh', 'readwrite', s => s.put({ pos: mesh.pos, idx: mesh.idx }, key)); } catch { this.kept = false; } return key; },
   async shape(key) { if (!this.shapes.has(key)) { const s = PARTS.find(p => p.id === key), m = s ? buildPart(s) : await store('mesh', 'readonly', o => o.get(key)).catch(() => null); if (!m) throw new Error('The shape of this part is missing. Open its STL again.'); this.shapes.set(key, m); } return this.shapes.get(key); },

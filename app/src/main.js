@@ -31,13 +31,13 @@ function drawers(page) {
   cabinet.innerHTML = `<div class="ply"><a href="#/" class="brand">${LOGO}Crossgrain</a></div><div class="drawers">${DRAWERS.map(([k, n], i) => `<a href="#/${k}" class="${i > 3 ? 'low' : ''}" ${k === now ? 'aria-current="page"' : ''}><span class="card">${n}</span>${tag[k] ? `<b class="dot" aria-label="${tag[k]} to do">${tag[k]}</b>` : ''}<i></i></a>`).join('')}<button type="button" class="more" aria-expanded="false" ${DRAWERS.slice(4).some(d => d[0] === now) ? 'data-on' : ''}><span class="card">More</span><i></i></button></div>`;
   cabinet.classList.remove('open'); $('.more').addEventListener('click', e => { const o = cabinet.classList.toggle('open'); e.currentTarget.setAttribute('aria-expanded', o); });
 }
-let ctl, turn = 0, last;
+let ctl, turn = 0, last, lastHash;
 async function route() {
   const id = ++turn, [path, query] = location.hash.replace(/^#\/?/, '').split('?'), page = ROUTES[path] ? path : ''; ctl?.abort(); cancelAll(); ctl = new AbortController(); const { signal } = ctl, args = new URLSearchParams(query);
   document.body.dataset.page = page || 'home'; drawers(page); document.title = page ? `${TITLES[page]} · Crossgrain` : 'Crossgrain: will the print hold?'; delete view.dataset.ready; $('#printing')?.remove();
   try {
     if (!stage) { view.innerHTML = '<section class="oops"><h1>This browser cannot draw 3D</h1><p>Crossgrain needs WebGL 2. Try a current Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.</p></section>'; return; }
-    if (last !== path) scrollTo(0, 0); await ROUTES[page](view, app, signal, () => id === turn, args); if (id !== turn) return; if (last !== undefined && last !== path) { view.focus({ preventScroll: true }); view.firstElementChild?.classList.add('arrive'); } last = path; view.dataset.ready = page || 'home';
+    if (lastHash !== location.hash) scrollTo(0, 0); lastHash = location.hash; await ROUTES[page](view, app, signal, () => id === turn, args); if (id !== turn) return; if (last !== undefined && last !== path) { view.focus({ preventScroll: true }); view.firstElementChild?.classList.add('arrive'); } last = path; view.dataset.ready = page || 'home';
   } catch (e) { if (id !== turn || e.message === 'CANCELLED') return; console.error(e); view.innerHTML = '<section class="oops"><h1>That drawer is stuck.</h1><p>Something did not load. Your jobs and parts are safe. Check the connection, then try again.</p><p><button class="btn" onclick="location.reload()">Try again</button></p></section>'; }
 }
 addEventListener('redraw', route); addEventListener('hashchange', route);

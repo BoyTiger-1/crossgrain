@@ -2,7 +2,7 @@
 import { shop } from '../shop.js';
 import { Rig } from '../rig.js';
 import { Balloon } from '../balloon.js';
-import { adviseNow, bondOf, getSum, minutesOf, needSum, plain, ready, run, solve, strengthOf, sumFrom, upName } from '../engine.js';
+import { adviseNow, bondOf, getSum, minutesOf, needSum, plain, ready, revive, run, solve, strengthOf, sumFrom, upName } from '../engine.js';
 import { rate } from '../core/summary.js';
 import { sameUp } from '../core/advice.js';
 import { MATERIALS, sweeper, combine, G } from '../core/strength.js';
@@ -14,7 +14,8 @@ import { clock } from '../core/estimate.js';
 import { esc, fmt, limit, toast, toUnit, unit, why, save, slug } from '../ui.js';
 import { transform, transformLike, toBed, writeSTL } from '../core/mesh.js';
 
-export default async function fix(root, app, signal, current) {
+export default async function fix(root, app, signal, current, args) {
+  const from = args.get('job') && shop.job(args.get('job')); if (from) app.use(await revive({ ...from, job: from.id }));
   const p = await app.need(); if (!current()) return; if (!ready(p)) { toast('First mark where it is held and pulled.'); return app.go('bench'); }
   const J = p.job && shop.job(p.job), start = plain(p); let dead = false, list = [], pick = 0, busy = '', zone = null;
   const Z = q => ({ ...p, ...q }), key = q => JSON.stringify([q.up.map(v => +v.toFixed(3)), q.walls, q.infill, !!q.zoned]);

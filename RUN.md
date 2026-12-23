@@ -29,4 +29,6 @@ The browser tests need the preview server running and a Chromium binary:
 CHROME=/path/to/chrome-headless-shell npm run e2e
 ```
 
-`npm run precompute` rebuilds the seven saved solutions in `public/solved`.
+Add part of a test name to run only some of them, and `URL=` to point at another address. `node tests/screens.mjs <folder> [width height]` takes a picture of every page.
+
+`npm run precompute` rebuilds the saved solutions in `public/solved`. `npm run ladder` rebuilds the verdict table for the sample parts (several minutes). `npm run textures` redraws the wood and enamel textures and needs `CHROME`.

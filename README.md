@@ -1,25 +1,44 @@
 # Crossgrain
 
-See where a 3D print snaps before you print it.
+A workbench for people who 3D print things that other people hang things on.
 
-![The coat hook on the home page, coloured by stress](docs/home-1440.png)
+![The bench: will it hold?](docs/home.png)
 
-A 3D print is a stack of layers, and it usually splits between them. Crossgrain takes a part, works out the stress inside it, and shows which layer lets go and at what weight. Then it helps you fix it: turn the part so the layers run the strong way, or print only the weak zone solid.
+A 3D print is a stack of layers, and it usually splits between them. A slicer tells you hours and grams, never that. Crossgrain works out where a part would let go and at what weight, says what to do about it in plain words, and then carries the job through: who it is for, what to check before printing, and what to tell the person who takes it home.
 
-It runs entirely in the browser. No account, no upload, no server.
+It is for whoever runs the printers in a school, a library or a small print farm. It runs entirely in the browser. No account, no upload, no server.
 
-**These are estimates.** In our test against real broken parts the model was off by up to a factor of two. Do not use it for anything that holds a person, hangs overhead, or would hurt someone if it broke.
+**These are estimates.** In our test against real broken parts the model was off by up to a factor of two. **Do not use it for anything that holds a person, hangs overhead, or would hurt someone if it broke.** The app refuses those jobs.
 
 ## Try it
 
-1. On the home page, drag the white ball under the hook until it snaps. Pick "On its side" and pull again.
-2. Go to Check a part. Choose one of five parts or open your own STL, then click where it is held and where it is pulled.
-3. "Find a better way up" compares every direction. "Fill it" finds the smallest zone worth printing solid.
-4. "Take it away" gives you the turned STL, a second STL to load as a slicer modifier, and a one-page sheet.
+1. Hang a wet coat on the hook. It says "Turn it". Press the button, and it holds.
+2. Press "See a workshop in use" for a made-up workshop with jobs, parts and filament in it.
+3. Open the first job. Fix it, tick the checklist, print the card, the labels and the safe-load sheet.
 
-There are two more tools. Trace turns a photo of a snapped flat part, with a ruler beside it, into a new STL. Printer lets you break small test strips with a bottle of water and uses the results in place of the typical layer strength.
+## What is in it
 
-To run it, see [RUN.md](RUN.md).
+| Drawer | |
+| --- | --- |
+| Bench | One part on a stand. Click where it is held and pulled, or have it marked for you. Go, turn it, thicken it, both, or don't print it, with the reason |
+| Jobs | Who, what load, how many, by when. Tickets move from "sort out first" to "out in the world". Dates export to a calendar file |
+| Parts | A library with versions and notes. Any part saves as one file |
+| Batch | Many STLs at once, each with a verdict. Fix all that can be fixed, turn the good ones into jobs |
+| Fixes | The same part printed several ways, standing on columns as tall as what each can hold. Limit, grams and minutes. Any angle, or only the weak spot solid |
+| Printers | Printers and rolls. Break small strips with a bottle of water, and every job on that printer is worked out again |
+| Breaks | Log a real break and compare it with the prediction. Slow breaks between layers teach the printer |
+| Manual | What never to print, every validation result including the misses, how it works, and your data in and out |
+
+Also: a photo of a snapped flat part beside a ruler becomes a new STL, a safe-load sheet can be sent as a link that holds the whole sheet, and almost everything can be undone.
+
+To run it, see [RUN.md](RUN.md). For the thinking, see [docs/PRODUCT.md](docs/PRODUCT.md), [docs/BUSINESS.md](docs/BUSINESS.md) and [docs/FIRST_RUN.md](docs/FIRST_RUN.md).
+
+| | |
+| --- | --- |
+| ![Jobs on the rail](docs/jobs.png) | ![Fixes side by side](docs/fixes.png) |
+| ![Testing a printer with water](docs/printers.png) | ![What never to print](docs/manual.png) |
+
+The strips and breaks in our pictures were typed in to show the pages. They are not measurements.
 
 ## How the model works
 
@@ -34,11 +53,24 @@ The first cube to fail sets the breaking weight. Only the first question depends
 
 To strengthen a part, the most loaded cubes are made solid, the part is solved again, and this repeats at several sizes. The suggestion is the lightest zone with 90% of the possible gain.
 
-The colours follow the ones engineers see when clear plastic is stressed between polarising filters. They are computed from the visible spectrum but used as a plain pull and squash scale.
+The bench colours are a plain scale: blue where the part is squashed, amber to red where it is pulled. A second view borrows the colours engineers see when clear plastic is stressed between polarising filters.
+
+### From a number to a verdict
+
+- The everyday limit is one fifth of the breaking weight. "Good to go" means the load is within it.
+- If it is not, the app tries laying the part down another way, then more walls, then more infill, and offers the first that passes. It checks each with its own solve.
+- "Someone could get hurt" is always refused, whatever the number.
+- Each solve is kept as a small summary, so changing the printer, filament or load gives a new verdict at once.
+
+### How a printer is learned
+
+The layer bond starts at the median of published values with their spread. Each strip and each slow break between layers pulls it towards what was seen, on a log scale. A strip is given 18% noise. A whole part is given more, because it carries the model's own typical miss as well. The spread never drops below 12%. Knocks, long hangs and breaks across the layers are kept as notes and change nothing. The two noise figures are our judgement, not fitted.
+
+Minutes are a rough guess from volume, layer height and flow, for comparing versions. Real times you type in correct them per printer.
 
 ## How well it works
 
-`npm run validate` reruns all of this and writes the numbers shown on the Proof page.
+`npm run validate` reruns all of this and writes the numbers shown in the Manual.
 
 ### Checked against data it was not fitted to
 
@@ -75,17 +107,18 @@ Creep, heat, sunlight, moisture, repeated loads, impacts, crushing under screws,
 
 ## Tests
 
-- `npm test`: 23 unit tests of the solver, strength rules, tracing, calibration and file export.
-- `npm run e2e`: 15 browser tests that use the pages with a mouse, a keyboard, a phone-sized screen and reduced motion.
+- `npm test`: @UNIT@ unit tests of the solver, strength rules, tracing, verdicts, calibration, checklist, calendar and file export.
+- `npm run e2e`: @E2E@ browser tests. They follow a job from request to hand-over, print the papers, open a shared sheet, check a batch with a damaged file in it, log breaks, undo, export and import a workshop, and check every page at four sizes for sideways scroll, unnamed controls and tiny text.
 
 The browser tests ran in headless Chromium only. Safari, Firefox and real phones are untested.
 
 ## Code
 
-- `app/src/core` has the physics and geometry, with no page code in it: `fem.js`, `voxel.js`, `strength.js`, `analyse.js`, `reinforce.js`, `mesh.js`, `trace.js`, `printer.js`.
+- `app/src/core` has the physics, geometry and rules, with no page code in it. `fem.js`, `voxel.js`, `strength.js` and `analyse.js` are the solver. `advice.js`, `calibrate.js`, `summary.js` and `estimate.js` turn its results into verdicts.
+- `app/src/shop.js` is the workshop: one document in IndexedDB, with undo. `engine.js` connects it to the solver.
 - `app/src/stage.js` and `rig.js` draw the part and let you pull on it.
 - `app/src/pages` has one file per page.
-- `app/scripts` has the validation run and the saved solutions for the sample parts.
+- `app/scripts` has the validation run, the saved solutions and verdict table for the samples, and the texture generator.
 - [IDEA.md](IDEA.md) covers the other ideas we weighed up and what already exists.
 
 ## Data and licences
@@ -101,9 +134,9 @@ Only published numbers were used. No dataset files, photos or figures from these
 | CNC Kitchen test results | Six breaking loads for PLA, PETG and ASA, quoted with credit | Not openly licensed |
 | Prusament PLA and PETG, Bambu Lab ASA data sheets | Strength figures, quoted | Manufacturer documents |
 
-Crossgrain's code is MIT licensed. three.js and Vite are MIT. The Funnel Display and Funnel Sans fonts are under the SIL Open Font License.
+Crossgrain's code is MIT licensed. three.js and Vite are MIT. The Rokkitt and Overpass fonts are under the SIL Open Font License.
 
-The five sample parts, the broken bracket picture and the icon were made for this project.
+The five sample parts, the broken latch picture, the textures and the icon were made for this project.
 
 ## References
 

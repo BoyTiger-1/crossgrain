@@ -1,5 +1,5 @@
 // The papers a job makes: a card for the bench, labels for the part, and a sheet for the person who takes it away.
-import { shop } from './shop.js';
+import { shop, today } from './shop.js';
 import { rateOf, withMat, minutesOf, getSum, upName, bondOf } from './engine.js';
 import { shoot } from './stage.js';
 import { MATERIALS } from './core/strength.js';
@@ -20,8 +20,7 @@ export const jobCard = j => { const F = facts(j), { r, s, p } = F, row = (k, v) 
 export const label = j => { const { r, M } = facts(j); return `<article class="sheet label"><h2>${esc(j.name)}</h2><p class="max">Max <b>${r ? limit(r.everyday) : '–'}</b></p><p>Not for people. Not overhead. Keep it below ${M.soft} °C.</p><p class="tiny">${M.name}, 3D printed${j.out || j.made ? ` ${esc(j.out || j.made)}` : ''}</p></article>`; };
 export const labels = j => `<div class="labels">${label(j).repeat(Math.min(24, Math.max(1, j.qty)))}</div>`;
 /** What the requester gets. `d` is small enough to travel in a link. */
-export const handData = j => { const { r, M, up } = facts(j); return { n: j.name, w: j.what, e: r.everyday, k: r.kg, m: M.name, t: M.soft, d: j.out || shopDay(), u: up, b: bondOf(withMat({ ...j })).n ? 1 : 0, ...(j.sample ? { s: j.sample, a: j.up, c: shop.filament(j.filament).color } : {}) }; };
-const shopDay = () => new Date().toISOString().slice(0, 10);
+export const handData = j => { const { r, M, up } = facts(j); return { n: j.name, w: j.what, e: r.everyday, k: r.kg, m: M.name, t: M.soft, d: j.out || today(), u: up, b: bondOf(withMat({ ...j })).n ? 1 : 0, ...(j.sample ? { s: j.sample, a: j.up, c: shop.filament(j.filament).color } : {}) }; };
 export const handSheet = (d, img) => `<article class="sheet hand"><header><p>How to use your printed</p><h2>${esc(d.n)}</h2></header><div class="two">${img ? `<figure><img src="${img}" alt="${esc(d.n)}"></figure>` : ''}<div class="lim"><p>Hang no more than</p><strong>${limit(d.e)}</strong><p>every day${d.w ? `. Made for: ${esc(d.w)}` : ''}.</p></div></div>
   <div class="two"><div><h3>Look after it</h3><ul><li>Load it slowly the first time, close to the floor.</li><li>Look at it once a month. White lines, cracks or sagging mean stop.</li><li>Keep it out of hot cars and strong sun. ${esc(d.m)} softens near ${+d.t} °C.</li><li>If it cracks, take it back. Knowing what broke it helps the next one.</li></ul></div><div><h3>Never use it for</h3><ul class="no">${NEVER.map(n => `<li>${n}</li>`).join('')}</ul></div></div>
   <footer>Printed plastic, ${esc(d.m)}, ${esc(d.d)}. The limit is one fifth of the ${fmt(d.k)} where a computer estimate says it should break. ${d.b ? 'The estimate uses tests from the printer that made it.' : 'The estimate uses typical values, not tests from the printer that made it.'} In checks against real parts the estimate was off by up to two times. It is not a certified rating.</footer></article>`;
