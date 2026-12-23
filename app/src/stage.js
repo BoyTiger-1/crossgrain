@@ -107,7 +107,7 @@ class View {
     if (!this.el.isConnected) return; const b = this.rect(); if (b.w < 2 || b.h < 2 || b.y > H || b.y + b.h < 0) return;
     const pad = this.bleed ?? 0; // let a big part spill out of its box
     const x = b.x - pad, y = b.y - pad, w = b.w + 2 * pad, h = b.h + 2 * pad; this.aim(b); if (pad) this.cam.setViewOffset(b.w, b.h, -pad, -pad + this.shift * b.h, w, h), this.cam.updateProjectionMatrix();
-    const r = this.stage.r; r.setViewport(x, H - y - h, w, h); r.setScissor(Math.max(0, x), Math.max(0, H - y - h), Math.min(W, w), Math.min(H, h) + Math.min(0, H - y - h)); r.clearDepth(); r.render(this.scene, this.cam); this.onDraw?.(b);
+    const r = this.stage.r; r.setViewport(x, H - y - h, w, h); const x0 = Math.max(0, x), y0 = Math.max(0, y), x1 = Math.min(W, x + w), y1 = Math.min(H, y + h); if (x1 <= x0 || y1 <= y0) return; r.setScissor(x0, H - y1, x1 - x0, y1 - y0); r.clearDepth(); r.render(this.scene, this.cam); this.onDraw?.(b);
   }
   /** Screen position (viewport px) of a point given in part coordinates. */
   project(p) { const b = this.rect(), v = V3(p); this.part.root.updateWorldMatrix(true, false); v.applyMatrix4(this.part.root.matrixWorld); const c = this.cam, pad = this.bleed ?? 0; v.project(c); return { x: b.x - pad + (v.x + 1) / 2 * (b.w + 2 * pad), y: b.y - pad + (1 - v.y) / 2 * (b.h + 2 * pad), z: v.z }; }

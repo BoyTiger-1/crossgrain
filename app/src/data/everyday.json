@@ -5,21 +5,21 @@
   "poses": [
    {
     "name": "On its back",
-    "kg": 10.7,
-    "grams": 7.2,
+    "kg": 9.8,
+    "grams": 7,
     "mode": "layer"
    },
    {
     "name": "Standing up",
-    "kg": 11,
-    "grams": 7.1,
+    "kg": 10,
+    "grams": 7.3,
     "mode": "layer"
    },
    {
     "name": "On its side",
-    "kg": 18,
+    "kg": 18.5,
     "grams": 7.3,
-    "mode": "layer"
+    "mode": "plastic"
    }
   ]
  },
@@ -29,20 +29,20 @@
   "poses": [
    {
     "name": "Shelf face down",
-    "kg": 10.9,
-    "grams": 11.2,
+    "kg": 11.1,
+    "grams": 11.9,
     "mode": "layer"
    },
    {
     "name": "Wall face down",
-    "kg": 10.2,
-    "grams": 11.6,
+    "kg": 10.6,
+    "grams": 12,
     "mode": "layer"
    },
    {
     "name": "On its side",
-    "kg": 28.4,
-    "grams": 12.1,
+    "kg": 28.6,
+    "grams": 11.4,
     "mode": "plastic"
    }
   ]
@@ -53,20 +53,20 @@
   "poses": [
    {
     "name": "Top face down",
-    "kg": 2.3,
-    "grams": 9.2,
+    "kg": 2.8,
+    "grams": 9.4,
     "mode": "layer"
    },
    {
     "name": "On its end",
-    "kg": 2.4,
-    "grams": 9.9,
+    "kg": 2.2,
+    "grams": 9.3,
     "mode": "layer"
    },
    {
     "name": "On its side",
-    "kg": 4.1,
-    "grams": 10.1,
+    "kg": 4.2,
+    "grams": 9.5,
     "mode": "plastic"
    }
   ]

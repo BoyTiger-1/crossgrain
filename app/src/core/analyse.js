@@ -77,5 +77,8 @@ export function splitPieces(a, at, m, holdNodes) {
   for (const c of a.cell) if (lab[c]) { side[c] = loose.has(lab[c]) ? 2 : 1; if (side[c] === 2) nLoose++; }
   // Cells on the cut take the label of the nearest labelled cell on their own side of the plane.
   for (const c of a.cell) if (!side[c]) { const s = dist(c) >= 0 ? 1 : -1; let v = 0; for (let k = 1; k <= 3 && !v; k++) { const x = c % nx + Math.round(m[0] * s * k), y = (c / nx | 0) % ny + Math.round(m[1] * s * k), z = (c / (nx * ny) | 0) + Math.round(m[2] * s * k); if (x >= 0 && y >= 0 && z >= 0 && x < nx && y < ny && z < nz) v = side[x + nx * (y + ny * z)]; } side[c] = v || 1; }
+  // Spread the labels a few empty cells outwards so the drawn surface always finds one.
+  const sgn = c => dist(c) >= 0, nb = [1, -1, nx, -nx, nx * ny, -nx * ny]; let edge = [...a.cell];
+  for (let k = 0; k < 4; k++) { const next = []; for (const c of edge) for (const d of nb) { const q = c + d; if (q < 0 || q >= side.length || side[q] || sgn(q) !== sgn(c)) continue; side[q] = side[c]; next.push(q); } edge = next; }
   return { side, d0, apart: nLoose > 0, normal: m };
 }

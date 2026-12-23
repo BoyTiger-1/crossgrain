@@ -10,7 +10,7 @@ export default async function home(root, app, signal, current) {
     <div class="live" tabindex="0" role="application" aria-label="A 3D-printed coat hook. Arrow keys turn it."></div>
     <div class="say" data-s="0"><h1>See where it snaps before you print it.</h1><p>This coat hook is being solved, not animated. Drag the white ball and pull until it lets go.</p></div>
     <div class="say" data-s="1" hidden><h2>Prints split between layers.</h2><p>Printed on its back, this hook lets go at about ${fmt(hook[0].kg)}. The arm peels away from the plate along one layer.</p></div>
-    <div class="say" data-s="2" hidden><h2>Turn it over. Same plastic.</h2><p>On its side the layers run along the arm. Now it takes about ${fmt(hook[2].kg)}, ${times(hook[0].kg, hook[2].kg)} times as much, for a tenth of a gram more.</p></div>
+    <div class="say" data-s="2" hidden><h2>Turn it over. Same plastic.</h2><p>On its side the layers run along the arm. Now it takes about ${fmt(hook[2].kg)}, ${times(hook[0].kg, hook[2].kg)} times as much. It weighs ${hook[2].grams} g instead of ${hook[0].grams} g.</p></div>
     <div class="dock"><fieldset class="pick"><legend>Printed</legend>${hook.map((q, i) => `<label><input type="radio" name="pose" value="${i}" ${i ? '' : 'checked'}><span>${q.name}</span><b>${fmt(q.kg)}</b></label>`).join('')}</fieldset>
       <div><p class="out" aria-live="off"></p><label><span class="sr">Weight pulling on the hook</span><input type="range" min="0" max="1000" value="0" id="kg"></label></div><span></span><a class="btn" href="#/parts">Check your part</a></div>
   </div></section>

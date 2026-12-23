@@ -25,7 +25,7 @@ export const PARTS = [
     lo: [-1, -9, -1], hi: [49, 9, 73], cell: 0.7,
     sdf(x, y, z) {
       let d = box(x, y, z, [0, -8, 0], [5, 8, 72], 1.4);
-      d = smin(d, extrude(path(x, z, hookPath) - 4, y, 6.5, 1.2), 5);
+      d = smin(d, extrude(path(x, z, hookPath) - 4, y, 6.5, 1.2), 5); d = max(d, -x, abs(y) - 8); // flat back and sides
       for (const c of [9, 63]) d = max(d, x > 7 ? -9 : 2.2 + max(0, x - 3) * 1.1 - hypot(y, z - c));
       return d;
     },
@@ -38,7 +38,7 @@ export const PARTS = [
     sdf(x, y, z) {
       let d = min(box(x, y, z, [0, -10, 0], [5, 10, 64], .8), box(x, y, z, [0, -10, 59], [76, 10, 64], .8));
       const rib = extrude(max(seg(x, z, [2, 8], [66, 61]) - 3.2, -100), y, 2.5, .6);
-      d = smin(d, rib, 3); d = smin(min(d, 1e3), box(x, y, z, [0, -10, 55], [9, 10, 64], .5), 4);
+      d = smin(d, rib, 3); d = smin(min(d, 1e3), box(x, y, z, [0, -10, 55], [9, 10, 64], .5), 4); d = max(d, -x, z - 64, abs(y) - 10);
       for (const [a, b] of [[14, 0], [48, 0]]) d = max(d, 2.2 - hypot(y - (a === 14 ? 6.2 : 6.2), z - a));
       for (const a of [14, 48]) d = max(d, 2.2 - hypot(y + 6.2, z - a));
       return d;
@@ -51,7 +51,7 @@ export const PARTS = [
     lo: [-4, -11, -4], hi: [54, 11, 45], cell: 0.75,
     sdf(x, y, z) {
       let d = extrude(path(x, z, cHook) - 2.6, y, 10, .8);
-      d = smin(d, box(x, y, z, [-2.6, -10, 39], [26, 10, 43.6], .8), 4);
+      d = smin(d, box(x, y, z, [-2.6, -10, 39], [26, 10, 43.6], .8), 4); d = max(d, z - 43.6, abs(y) - 10);
       for (const a of [9, 20]) d = max(d, 2.1 - hypot(x - a, y));
       return d;
     },
